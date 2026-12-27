@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="60%" stop-color="#e0e7ff"/>
+      <stop offset="100%" stop-color="#c7d2fe"/>
+    </radialGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <filter id="sh"><feDropShadow dx="0" dy="20" stdDeviation="16" flood-color="#1e3a8a" flood-opacity="0.22"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="518" rx="150" ry="18" fill="#1e3a8a" opacity="0.16"/>
+  <g filter="url(#sh)">
+    <!-- Sleeves (Cream & Mustard cuff) -->
+    <path d="M185 130 L108 190 L82 405 L146 418 L178 240 Z" fill="#fefce8"/>
+    <path d="M415 130 L492 190 L518 405 L454 418 L422 240 Z" fill="#fefce8"/>
+    <rect x="82" y="388" width="65" height="32" rx="10" transform="rotate(11 114 404)" fill="#f59e0b"/>
+    <rect x="453" y="388" width="65" height="32" rx="10" transform="rotate(-11 486 404)" fill="#f59e0b"/>
+    <!-- Torso -->
+    <path d="M178 122 L245 104 Q300 132 355 104 L422 122 L416 462 Q300 478 184 462 Z" fill="url(#blue)"/>
+    <!-- Mustard shoulder accents -->
+    <path d="M178 122 L245 104 L238 195 L176 218 Z" fill="#f59e0b"/>
+    <path d="M422 122 L355 104 L362 195 L424 218 Z" fill="#f59e0b"/>
+    <!-- Cream chest band -->
+    <rect x="180" y="276" width="240" height="58" fill="#fef9c3" opacity="0.92"/>
+    <!-- Collar & Hem -->
+    <path d="M238 104 Q300 154 362 104 L350 86 Q300 120 250 86 Z" fill="#0f172a"/>
+    <path d="M184 438 Q300 456 416 438 L416 466 Q300 482 184 466 Z" fill="#0f172a"/>
+    <!-- Zipper -->
+    <line x1="300" y1="128" x2="300" y2="468" stroke="#e2e8f0" stroke-width="6"/>
+    <rect x="292" y="156" width="16" height="24" rx="4" fill="#cbd5e1"/>
+    <!-- Pockets -->
+    <path d="M210 368 L258 380" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M390 368 L342 380" stroke="#0f172a" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

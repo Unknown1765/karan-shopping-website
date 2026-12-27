@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="68%">
+      <stop offset="0%" stop-color="#f0fdfa"/>
+      <stop offset="60%" stop-color="#ccfbf1"/>
+      <stop offset="100%" stop-color="#99f6e4"/>
+    </radialGradient>
+    <linearGradient id="pack" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+    <filter id="sh"><feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#134e4a" flood-opacity="0.26"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="512" rx="140" ry="18" fill="#134e4a" opacity="0.18"/>
+  <g filter="url(#sh)">
+    <!-- Handle -->
+    <path d="M250 132 C250 76 350 76 350 132" fill="none" stroke="#0f172a" stroke-width="20" stroke-linecap="round"/>
+    <!-- Side pockets -->
+    <rect x="148" y="330" width="38" height="128" rx="18" fill="#0d9488"/>
+    <rect x="414" y="330" width="38" height="128" rx="18" fill="#0d9488"/>
+    <!-- Main Body -->
+    <rect x="166" y="124" width="268" height="362" rx="68" fill="url(#pack)"/>
+    <!-- Front Flap -->
+    <path d="M188 186 Q300 228 412 186 L416 254 Q300 290 184 254 Z" fill="#14b8a6" opacity="0.5"/>
+    <!-- Orange Zip Accent -->
+    <path d="M196 292 L404 292" stroke="#f97316" stroke-width="8" stroke-linecap="round"/>
+    <rect x="290" y="294" width="16" height="34" rx="6" fill="#fb923c"/>
+    <!-- Lower Front Pocket -->
+    <rect x="198" y="338" width="204" height="118" rx="28" fill="#134e4a"/>
+    <path d="M214 358 L386 358" stroke="#f97316" stroke-width="6" stroke-linecap="round"/>
+    <!-- Buckle stripes -->
+    <rect x="228" y="136" width="18" height="70" rx="9" fill="#0f172a"/>
+    <rect x="354" y="136" width="18" height="70" rx="9" fill="#0f172a"/>
+  </g>
+</svg>

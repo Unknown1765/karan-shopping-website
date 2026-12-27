@@ -1,0 +1,10 @@
+{
+  "name": "flipmart-marketplace",
+  "version": "1.0.0",
+  "description": "Modern colorful Flipkart-style e-commerce storefront with interactive cart, wishlist, coupons, filters, and checkout.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -l 4173",
+    "dev": "npx serve . -l 4173"
+  }
+}

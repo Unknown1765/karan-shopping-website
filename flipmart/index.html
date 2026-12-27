@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlipMart — Mega Online Shopping Festival | Electronics, Fashion &amp; Home</title>
+  <meta name="description" content="Shop the latest 5G smartphones, laptops, fashion, audio, smart home appliances, beauty, and gaming gear at unbeatable festive prices on FlipMart." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Colorful Festive Announcement Ribbon -->
+  <div class="promo-ribbon" role="region" aria-label="Festive Offers">
+    <div class="promo-ribbon-inner container">
+      <span class="promo-sparkle" aria-hidden="true">✦</span>
+      <span><strong>MEGA VIBE SALE IS LIVE!</strong> Extra 10% Instant Bank Discount + Free Express Delivery over ₹499</span>
+      <span class="promo-code-chip">Use Code: <strong>FESTIVE10</strong></span>
+      <button type="button" class="promo-copy-btn" data-copy-coupon="FESTIVE10" title="Copy coupon code">Copy</button>
+      <span class="promo-sparkle" aria-hidden="true">✦</span>
+    </div>
+  </div>
+
+  <!-- Main Sticky Flipkart-Style Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner container">
+      <!-- Brand Logo -->
+      <a href="#top" class="brand" aria-label="FlipMart Home" id="brandLogo">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#fmGrad)"/>
+            <path d="M11 11h14l-1.8 4.2H15.4l-.8 3h7.2l-1.6 3.8h-6.8L12 27H8.5L11 11Z" fill="#FFE500"/>
+            <circle cx="24.5" cy="24.5" r="3" fill="#FF6B6B"/>
+            <defs>
+              <linearGradient id="fmGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2874F0"/>
+                <stop offset="1" stop-color="#6C2BD9"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Flip<span>Mart</span></span>
+          <span class="brand-plus">Explore <strong>Plus</strong> <svg width="11" height="11" viewBox="0 0 24 24" fill="#FFE500"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg></span>
+        </span>
+      </a>
+
+      <!-- Smart Search Bar -->
+      <div class="search-wrapper" id="searchWrapper">
+        <form class="search-form" id="searchForm" role="search" autocomplete="off">
+          <select class="search-cat-select" id="searchCatSelect" aria-label="Search category">
+            <option value="all">All</option>
+            <option value="mobiles">Mobiles</option>
+            <option value="electronics">Electronics</option>
+            <option value="fashion">Fashion</option>
+            <option value="home">Home</option>
+            <option value="beauty">Beauty</option>
+            <option value="gaming">Gaming</option>
+          </select>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search for smartphones, sneakers, headphones, air fryers &amp; more..."
+            aria-label="Search products"
+            aria-autocomplete="list"
+            aria-controls="searchDropdown"
+          />
+          <button type="submit" class="search-submit" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+        </form>
+        <div class="search-dropdown" id="searchDropdown" role="listbox" hidden></div>
+      </div>
+
+      <!-- Header Actions -->
+      <nav class="header-actions" aria-label="User actions">
+        <button type="button" class="hdr-btn hdr-login" id="openLoginBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="loginBtnLabel">Login</span>
+        </button>
+
+        <button type="button" class="hdr-btn hdr-ghost" id="openOrdersBtn" title="My Orders">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span class="hdr-label">Orders</span>
+          <span class="hdr-badge hdr-badge-purple" id="ordersCount" hidden>0</span>
+        </button>
+
+        <button type="button" class="hdr-btn hdr-ghost" id="openWishlistBtn" title="Wishlist">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="hdr-label">Wishlist</span>
+          <span class="hdr-badge hdr-badge-pink" id="wishlistCount" hidden>0</span>
+        </button>
+
+        <button type="button" class="hdr-btn hdr-cart" id="openCartBtn" aria-label="Open shopping cart">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span class="hdr-label">Cart</span>
+          <span class="hdr-badge hdr-badge-yellow" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Vibrant Category Navigation Strip -->
+    <div class="category-strip">
+      <div class="category-strip-inner container" id="categoryStrip" role="tablist" aria-label="Shop by Category">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Carousel Section -->
+    <section class="hero-section container" aria-label="Featured Offers">
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="hero-track" id="heroTrack">
+          <!-- Slide 1 -->
+          <article class="hero-slide is-active" data-slide="0" style="--slide-accent: #FFE500;">
+            <img src="assets/hero-sale.jpg" alt="Mega Vibe Festival Sale electronics and gadgets" class="hero-bg-img" fetchpriority="high" />
+            <div class="hero-scrim hero-scrim-1"></div>
+            <div class="hero-content">
+              <span class="hero-pill">⚡ BIG VIBE FEST • LIVE NOW</span>
+              <h1 class="hero-title">Unbelievable Deals.<br /><span>Up to 70% Off!</span></h1>
+              <p class="hero-sub">Flagship 5G phones, studio headphones, smartwatches &amp; more with instant 10% HDFC/ICICI card savings and no-cost EMI.</p>
+              <div class="hero-cta-row">
+                <a href="#catalogSection" class="btn-hero-primary" data-jump-cat="all">Shop Mega Deals →</a>
+                <a href="#flashDeals" class="btn-hero-secondary">View Flash Drops</a>
+              </div>
+              <div class="hero-perks">
+                <span>🚚 Free Express Shipping</span>
+                <span>🛡️ 100% Assured</span>
+                <span>↩️ 7-Day Easy Return</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="hero-slide" data-slide="1" style="--slide-accent: #FFF3B0;">
+            <img src="assets/hero-fashion.svg" alt="Vibrant modern fashion, sneakers and accessories sale" class="hero-bg-img" loading="lazy" />
+            <div class="hero-scrim hero-scrim-2"></div>
+            <div class="hero-content">
+              <span class="hero-pill">🔥 TRENDING STYLE DROP</span>
+              <h2 class="hero-title">Refresh Your Vibe.<br /><span>Min. 40% Off!</span></h2>
+              <p class="hero-sub">Chunky sneakers, streetwear jackets, luxury handbags &amp; polarized shades crafted to turn every head this season.</p>
+              <div class="hero-cta-row">
+                <a href="#catalogSection" class="btn-hero-primary" data-jump-cat="fashion">Explore Fashion →</a>
+                <button type="button" class="btn-hero-secondary" data-copy-coupon="WELCOME15">Code: WELCOME15</button>
+              </div>
+              <div class="hero-perks">
+                <span>✨ New Season Arrivals</span>
+                <span>📏 Hassle-Free Size Exchange</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="hero-slide" data-slide="2" style="--slide-accent: #6EFACC;">
+            <img src="assets/hero-home.jpg" alt="Smart home and kitchen appliances festive upgrade" class="hero-bg-img" loading="lazy" />
+            <div class="hero-scrim hero-scrim-3"></div>
+            <div class="hero-content">
+              <span class="hero-pill">🏠 SMART LIVING UPGRADE</span>
+              <h2 class="hero-title">Cook, Brew &amp; Chill.<br /><span>Save up to ₹8,000</span></h2>
+              <p class="hero-sub">Barista-grade espresso makers, digital air fryers &amp; room-filling Bluetooth speakers built for a brighter home.</p>
+              <div class="hero-cta-row">
+                <a href="#catalogSection" class="btn-hero-primary" data-jump-cat="home">Upgrade Home →</a>
+                <a href="#catalogSection" class="btn-hero-secondary" data-jump-cat="electronics">Smart Tech</a>
+              </div>
+              <div class="hero-perks">
+                <span>⚡ Same-Day Setup</span>
+                <span>🔒 2-Year Brand Warranty</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" class="hero-nav hero-prev" id="heroPrev" aria-label="Previous banner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="hero-nav hero-next" id="heroNext" aria-label="Next banner">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+
+        <div class="hero-dots" id="heroDots" role="tablist" aria-label="Banner slides">
+          <button type="button" class="hero-dot is-active" data-goto="0" aria-label="Go to slide 1"></button>
+          <button type="button" class="hero-dot" data-goto="1" aria-label="Go to slide 2"></button>
+          <button type="button" class="hero-dot" data-goto="2" aria-label="Go to slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust & Bank Offers Highlight Strip -->
+    <section class="offers-bar container" aria-label="Exclusive Bank Offers and Highlights">
+      <div class="offer-card offer-blue">
+        <div class="offer-icon">🏦</div>
+        <div>
+          <h3>10% Instant Discount</h3>
+          <p>On Axis, HDFC &amp; ICICI Cards</p>
+        </div>
+      </div>
+      <div class="offer-card offer-pink">
+        <div class="offer-icon">⚡</div>
+        <div>
+          <h3>Express Delivery</h3>
+          <p>Next-day shipping on Plus items</p>
+        </div>
+      </div>
+      <div class="offer-card offer-amber">
+        <div class="offer-icon">🎟️</div>
+        <div>
+          <h3>Extra ₹200 Off</h3>
+          <p>Use code <strong>SUPER200</strong> on ₹1,999+</p>
+        </div>
+      </div>
+      <div class="offer-card offer-emerald">
+        <div class="offer-icon">🔄</div>
+        <div>
+          <h3>Easy Exchange &amp; Return</h3>
+          <p>7-day zero-questions replacement</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flash Deals / Super Drops Row with Live Countdown -->
+    <section class="flash-section container" id="flashDeals">
+      <div class="section-banner flash-banner">
+        <div class="flash-title-group">
+          <span class="flash-bolt" aria-hidden="true">⚡</span>
+          <div>
+            <h2 class="section-heading">Super Flash Deals</h2>
+            <p class="section-sub">Hurry! Lowest prices of the season before stock runs out</p>
+          </div>
+        </div>
+        <div class="countdown-box" aria-label="Sale countdown timer">
+          <span class="countdown-label">ENDS IN</span>
+          <div class="countdown-digits">
+            <span class="cd-unit"><b id="cdHours">07</b><small>H</small></span>
+            <span class="cd-sep">:</span>
+            <span class="cd-unit"><b id="cdMins">42</b><small>M</small></span>
+            <span class="cd-sep">:</span>
+            <span class="cd-unit"><b id="cdSecs">19</b><small>S</small></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flash-scroller" id="flashGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Colorful Spotlight Bento Promo Cards -->
+    <section class="bento-promos container" aria-label="Spotlight Collections">
+      <button type="button" class="bento-card bento-violet" data-jump-cat="mobiles">
+        <div class="bento-copy">
+          <span class="bento-tag">FLAGSHIP ZONE</span>
+          <h3>5G Powerhouses</h3>
+          <p>Starting ₹19,999 • Exchange Bonus</p>
+          <span class="bento-link">Shop Now →</span>
+        </div>
+        <img src="assets/prod-smartphone.jpg" alt="Flagship 5G Smartphone" loading="lazy" />
+      </button>
+
+      <button type="button" class="bento-card bento-coral" data-jump-cat="fashion">
+        <div class="bento-copy">
+          <span class="bento-tag">STREET &amp; GLAM</span>
+          <h3>Fresh Drops</h3>
+          <p>40–65% Off Sneakers &amp; Bags</p>
+          <span class="bento-link">Explore →</span>
+        </div>
+        <img src="assets/prod-sneakers.svg" alt="Colorful Sneakers" loading="lazy" />
+      </button>
+
+      <button type="button" class="bento-card bento-teal" data-jump-cat="electronics">
+        <div class="bento-copy">
+          <span class="bento-tag">SOUND &amp; FOCUS</span>
+          <h3>Audio Carnival</h3>
+          <p>ANC Headphones &amp; Party Speakers</p>
+          <span class="bento-link">Listen Up →</span>
+        </div>
+        <img src="assets/prod-headphones.svg" alt="Wireless Headphones" loading="lazy" />
+      </button>
+
+      <button type="button" class="bento-card bento-gold" data-jump-cat="beauty">
+        <div class="bento-copy">
+          <span class="bento-tag">GLOW FEST</span>
+          <h3>Skincare Edit</h3>
+          <p>Flat 35% Off Vitamin C Serums</p>
+          <span class="bento-link">Glow Now →</span>
+        </div>
+        <img src="assets/prod-skincare.jpg" alt="Vitamin C Skincare Set" loading="lazy" />
+      </button>
+    </section>
+
+    <!-- Main Filterable Catalog Section -->
+    <section class="catalog-section container" id="catalogSection">
+      <div class="catalog-header">
+        <div>
+          <h2 class="section-heading" id="catalogTitle">Explore All Products</h2>
+          <p class="section-sub" id="catalogSubtitle">Showing curated top-rated picks across every category</p>
+        </div>
+
+        <div class="catalog-controls">
+          <button type="button" class="btn-mobile-filter" id="mobileFilterToggle">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            Filters
+          </button>
+          <div class="sort-wrap">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="featured">Popularity</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Customer Rating</option>
+              <option value="discount-desc">Biggest Discount</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Category Filter Chips -->
+      <div class="chip-bar" id="filterChipBar" role="group" aria-label="Filter by category">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="catalog-layout">
+        <!-- Sidebar Filters -->
+        <aside class="filters-panel" id="filtersPanel" aria-label="Product Filters">
+          <div class="filters-top">
+            <h3>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filters
+            </h3>
+            <button type="button" class="clear-filters-btn" id="clearFiltersBtn">Reset All</button>
+            <button type="button" class="close-filters-mobile" id="closeFiltersMobile" aria-label="Close filters">✕</button>
+          </div>
+
+          <div class="filter-group">
+            <label class="toggle-row">
+              <span class="assured-pill-sm">✓ Assured</span>
+              <span class="toggle-label">FlipMart Assured only</span>
+              <input type="checkbox" id="filterAssured" class="toggle-input" />
+              <span class="toggle-switch"></span>
+            </label>
+          </div>
+
+          <div class="filter-group">
+            <div class="filter-label-row">
+              <h4>Max Price</h4>
+              <span class="price-readout" id="priceReadout">₹1,50,000</span>
+            </div>
+            <input type="range" id="priceRange" min="1000" max="150000" step="1000" value="150000" class="styled-range" />
+            <div class="range-scale">
+              <span>₹1K</span>
+              <span>₹50K</span>
+              <span>₹1L</span>
+              <span>₹1.5L</span>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Customer Ratings</h4>
+            <div class="radio-stack">
+              <label class="check-item"><input type="radio" name="minRating" value="0" checked /> All Ratings</label>
+              <label class="check-item"><input type="radio" name="minRating" value="4.5" /> 4.5 ★ &amp; above</label>
+              <label class="check-item"><input type="radio" name="minRating" value="4.3" /> 4.3 ★ &amp; above</label>
+              <label class="check-item"><input type="radio" name="minRating" value="4.0" /> 4.0 ★ &amp; above</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Discount</h4>
+            <div class="radio-stack">
+              <label class="check-item"><input type="radio" name="minDiscount" value="0" checked /> Any Discount</label>
+              <label class="check-item"><input type="radio" name="minDiscount" value="25" /> 25% or more</label>
+              <label class="check-item"><input type="radio" name="minDiscount" value="40" /> 40% or more</label>
+              <label class="check-item"><input type="radio" name="minDiscount" value="50" /> 50% or more</label>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <h4>Brands</h4>
+            <div class="check-stack" id="brandFilterList">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <div class="filter-promo-box">
+            <span class="fp-badge">EXTRA SAVINGS</span>
+            <p>Apply <strong>WELCOME15</strong> at checkout for 15% off your first order (up to ₹1,500)!</p>
+            <button type="button" class="fp-copy-btn" data-copy-coupon="WELCOME15">Copy Code</button>
+          </div>
+        </aside>
+
+        <!-- Product Results Grid -->
+        <div class="catalog-results">
+          <div class="active-filters" id="activeFilters"></div>
+          <div class="products-grid" id="productsGrid">
+            <!-- Populated by app.js -->
+          </div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-emoji">🔍</div>
+            <h3>No products match your filters</h3>
+            <p>Try widening your price range, clearing search keywords, or exploring another category.</p>
+            <button type="button" class="btn-primary-gradient" id="emptyResetBtn">Reset All Filters</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter / Deal Alert Vibrant Banner -->
+    <section class="newsletter-section container">
+      <div class="newsletter-card">
+        <div class="newsletter-copy">
+          <span class="hero-pill">🎁 VIP DEAL CLUB</span>
+          <h2>Never miss a ₹99 flash drop!</h2>
+          <p>Get early access to festive sales, exclusive coupon codes &amp; instant price-drop alerts straight in your inbox.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required aria-label="Email address" />
+          <button type="submit" class="btn-newsletter">Get ₹200 Coupon</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rich Colorful Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner container">
+      <div class="footer-brand-col">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="36" height="36" rx="10" fill="url(#fmGradFoot)"/>
+              <path d="M11 11h14l-1.8 4.2H15.4l-.8 3h7.2l-1.6 3.8h-6.8L12 27H8.5L11 11Z" fill="#FFE500"/>
+              <circle cx="24.5" cy="24.5" r="3" fill="#FF6B6B"/>
+              <defs>
+                <linearGradient id="fmGradFoot" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#3B82F6"/>
+                  <stop offset="1" stop-color="#A855F7"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Flip<span>Mart</span></span>
+            <span class="brand-plus">India’s Vibrant Marketplace</span>
+          </span>
+        </div>
+        <p class="footer-about">Shop smarter with lightning-fast express delivery, genuine brand warranties, bank offers, and colorful festive deals every single day.</p>
+        <div class="footer-payments">
+          <span>UPI</span>
+          <span>RuPay</span>
+          <span>Visa</span>
+          <span>Mastercard</span>
+          <span>COD</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="#catalogSection" data-jump-cat="mobiles">Smartphones</a></li>
+          <li><a href="#catalogSection" data-jump-cat="electronics">Electronics &amp; Audio</a></li>
+          <li><a href="#catalogSection" data-jump-cat="fashion">Fashion &amp; Sneakers</a></li>
+          <li><a href="#catalogSection" data-jump-cat="home">Home &amp; Kitchen</a></li>
+          <li><a href="#catalogSection" data-jump-cat="beauty">Beauty &amp; Skincare</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="#flashDeals">Super Flash Deals</a></li>
+          <li><a href="#top" id="footOrdersLink">Track My Orders</a></li>
+          <li><a href="#top" id="footWishlistLink">Saved Wishlist</a></li>
+          <li><a href="#top" data-copy-coupon="FESTIVE10">Festive Coupons</a></li>
+          <li><a href="#top" data-copy-coupon="FREESHIP">Free Delivery Info</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Policies &amp; Help</h4>
+        <ul>
+          <li><a href="#top">Payments &amp; Security</a></li>
+          <li><a href="#top">7-Day Replacement</a></li>
+          <li><a href="#top">FlipMart Assured Promise</a></li>
+          <li><a href="#top">Terms &amp; Privacy</a></li>
+          <li><a href="#top">24×7 Support Center</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 FlipMart Marketplace. All rights reserved.</span>
+        <div class="dev-credit-badge" aria-label="Developer credit">
+          <span class="dev-credit-pulse" aria-hidden="true"></span>
+          <span>Designed &amp; Developed with <span class="dev-heart" aria-hidden="true">❤️</span> by <strong class="dev-name">Karan Mishra</strong></span>
+          <span class="dev-divider" aria-hidden="true">•</span>
+          <span class="dev-location">🏔️ From <strong>Uttarakhand</strong></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+    <a href="#top" class="mob-nav-item is-active" id="mobHomeBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#catalogSection" class="mob-nav-item" id="mobShopBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      <span>Explore</span>
+    </a>
+    <button type="button" class="mob-nav-item" id="mobWishlistBtn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+      <span>Wishlist</span>
+    </button>
+    <button type="button" class="mob-nav-item" id="mobCartBtn">
+      <span class="mob-cart-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+        <em class="mob-badge" id="mobCartCount">0</em>
+      </span>
+      <span>Cart</span>
+    </button>
+  </nav>
+
+  <!-- Native Dialog: Product Detail / Quick View -->
+  <dialog class="fm-dialog product-dialog" id="productModal" aria-labelledby="pdTitle">
+    <div class="dialog-shell" id="productModalContent">
+      <!-- Populated dynamically -->
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Cart Drawer -->
+  <dialog class="fm-drawer" id="cartDrawer" aria-labelledby="cartDrawerTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2 id="cartDrawerTitle">My Cart <span id="cartDrawerCount" class="drawer-pill">0</span></h2>
+        <button type="button" class="dialog-close" data-close-dialog="cartDrawer" aria-label="Close cart">✕</button>
+      </div>
+      <div class="drawer-body" id="cartBody"></div>
+      <div class="drawer-foot" id="cartFooter"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Wishlist Drawer -->
+  <dialog class="fm-drawer" id="wishlistDrawer" aria-labelledby="wishlistDrawerTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2 id="wishlistDrawerTitle">My Wishlist <span id="wishlistDrawerCount" class="drawer-pill drawer-pill-pink">0</span></h2>
+        <button type="button" class="dialog-close" data-close-dialog="wishlistDrawer" aria-label="Close wishlist">✕</button>
+      </div>
+      <div class="drawer-body" id="wishlistBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Orders History Drawer -->
+  <dialog class="fm-drawer" id="ordersDrawer" aria-labelledby="ordersDrawerTitle">
+    <div class="drawer-inner">
+      <div class="drawer-head">
+        <h2 id="ordersDrawerTitle">My Orders <span id="ordersDrawerCount" class="drawer-pill drawer-pill-purple">0</span></h2>
+        <button type="button" class="dialog-close" data-close-dialog="ordersDrawer" aria-label="Close orders">✕</button>
+      </div>
+      <div class="drawer-body" id="ordersBody"></div>
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Checkout Modal -->
+  <dialog class="fm-dialog checkout-dialog" id="checkoutModal" aria-labelledby="checkoutTitle">
+    <div class="dialog-shell" id="checkoutContent">
+      <!-- Populated dynamically -->
+    </div>
+  </dialog>
+
+  <!-- Native Dialog: Login / Account Modal -->
+  <dialog class="fm-dialog login-dialog" id="loginModal" aria-labelledby="loginTitle">
+    <div class="login-split">
+      <div class="login-left">
+        <h2 id="loginTitle">Login to FlipMart</h2>
+        <p>Unlock personalized picks, track orders live, save wishlists &amp; grab exclusive festive coupons.</p>
+        <div class="login-art" aria-hidden="true">🛍️✨</div>
+      </div>
+      <div class="login-right">
+        <button type="button" class="dialog-close login-close" data-close-dialog="loginModal" aria-label="Close login">✕</button>
+        <div id="loginFormArea"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Filter Backdrop for Mobile -->
+  <div class="filter-backdrop" id="filterBackdrop" hidden></div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Confetti Canvas (shown on order success) -->
+  <canvas id="confettiCanvas" class="confetti-canvas" hidden></canvas>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

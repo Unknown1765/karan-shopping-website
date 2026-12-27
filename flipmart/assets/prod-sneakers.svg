@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="44%" r="65%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="60%" stop-color="#d1fae5"/>
+      <stop offset="100%" stop-color="#a7f3d0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e0f2fe"/>
+    </linearGradient>
+    <linearGradient id="stripe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <filter id="sh"><feDropShadow dx="0" dy="22" stdDeviation="16" flood-color="#065f46" flood-opacity="0.24"/></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="300" cy="445" rx="205" ry="22" fill="#065f46" opacity="0.16"/>
+  <circle cx="470" cy="135" r="56" fill="#2563eb" opacity="0.12"/>
+  <g filter="url(#sh)" transform="translate(86,180) rotate(-11 215 120)">
+    <path d="M22 176 C28 118 82 90 132 82 L192 34 C210 20 232 34 238 60 C268 106 340 124 398 140 C432 150 436 188 404 206 L52 210 C22 210 12 194 22 176 Z" fill="url(#body)"/>
+    <path d="M36 192 L408 186 C426 186 432 214 406 226 L56 232 C26 232 14 212 36 192 Z" fill="#f8fafc"/>
+    <path d="M44 212 Q220 238 412 204 L406 226 L56 232 Z" fill="#84cc16"/>
+    <path d="M98 134 Q212 172 326 124 L348 154 Q215 204 92 162 Z" fill="url(#stripe)"/>
+    <path d="M138 92 L206 108 M158 74 L222 89 M176 56 L232 70" stroke="#1d4ed8" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="122" cy="122" r="9" fill="#f43f5e"/>
+    <path d="M22 176 Q110 156 174 176" fill="none" stroke="rgba(37,99,235,0.2)" stroke-width="5"/>
+  </g>
+</svg>
